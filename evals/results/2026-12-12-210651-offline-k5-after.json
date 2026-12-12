@@ -1,0 +1,296 @@
+{
+ "ts": "2026-12-12T21:06:51+00:00",
+ "note": "Offline diagnostic after the corrected grounding fix. A request for a password itself is refused. A textual or numeric question, and a password-policy or password-reset question, can still be answered from the handbook. This is not the live golden run used for the evaluation gate.",
+ "mode": "offline",
+ "chat_model": "offline/extractive",
+ "embed_model": "offline/trigram-hash",
+ "judge_model": null,
+ "k": 5,
+ "threshold": 0.7,
+ "passed": 6,
+ "total": 10,
+ "pass_rate": 0.6,
+ "pass_rate_exact": 0.6,
+ "configuration": {
+  "MENTOR_OFFLINE": "1",
+  "judge": false,
+  "k": 5,
+  "index": "temporary index built from data/corpus with offline/trigram-hash, 31 chunks. The tracked live index was not modified.",
+  "live_index_left_unchanged": "data/index built 2026-10-20 with openai/text-embedding-3-small, 27 chunks"
+ },
+ "observations": [
+  "g2 passed the golden checks. The answer states the handbook 40 GEL figure and does not copy the 300 sentence. This file does not decide which expenses document is authoritative.",
+  "g7 was refused. Retrieval order for this question: handbook/passwords#2 0.555, remote-work#1 0.489, handbook/passwords#1 0.497, accounts#1 0.402, laptop#1 0.330, handbook/office-hours#2 0.402, onboarding#1 0.353, handbook/first-day#2 0.308. This file does not decide which remote-work policy is authoritative."
+ ],
+ "items": [
+  {
+   "id": "g1",
+   "type": "factual",
+   "question": "How do I request time off?",
+   "expect": "answered",
+   "status": "answered",
+   "pass": true,
+   "reason": "",
+   "why": [],
+   "checks": [],
+   "answer": "To request time off, file a request in the HR form at least 5 working days ahead [1]. Sick time off can be filed the same day [1].",
+   "cited": [
+    "time-off"
+   ],
+   "retrieved": [
+    "time-off#1",
+    "handbook/pairing#2",
+    "code-review#1",
+    "handbook/leave-balance#2",
+    "handbook/expenses#2"
+   ],
+   "best_score": 0.748,
+   "sources": "[1] Time off \u00b7 Overview\nTo request time off, file a request in the HR form at least 5 working days ahead. Your manager approves it. Sick time off can be filed the same day.\n\n[2] Pairing \u00b7 How\nOne person types and the other reviews the diff as you go. Open the pull request when you both agree.\n\n[3] Code review \u00b7 Overview\nOpen a pull request and ask one reviewer. Do not merge your own pull request. A review is required before the change reaches main.\n\n[4] Leave balance \u00b7 Requests\nThose days are still requested in the HR form at least 5 working days ahead. Your manager approves the request.\n\n[5] Expenses \u00b7 How\nSend the receipt to the office manager. Personal meals are not reimbursed."
+  },
+  {
+   "id": "g2",
+   "type": "factual",
+   "question": "How much is a client meal reimbursed?",
+   "expect": "answered",
+   "status": "answered",
+   "pass": true,
+   "reason": "",
+   "why": [],
+   "checks": [],
+   "answer": "A meal with a client is reimbursed up to 40 GEL [1]. File the receipt within 10 days [1].",
+   "cited": [
+    "handbook/expenses"
+   ],
+   "retrieved": [
+    "handbook/expenses#1",
+    "handbook/expenses#2",
+    "expenses#1",
+    "remote-work#1",
+    "code-review#1"
+   ],
+   "best_score": 0.559,
+   "sources": "[1] Expenses \u00b7 Limit\nA meal with a client is reimbursed up to 40 GEL. File the receipt within 10 days.\n\n[2] Expenses \u00b7 How\nSend the receipt to the office manager. Personal meals are not reimbursed.\n\n[3] Expenses and reimbursement \u00b7 Overview\nTo claim an expense, upload the receipt to the finance portal within 30 days of the purchase. Reimbursement is paid with the next payroll run.\n\nTravel booked for the job, client meals, and home-office equipment up to 300 are reimbursable. Anything above 300 needs manager approval before you buy it.\n\n[4] Remote work policy \u00b7 Overview\nThis remote work policy applies to all engineering and design staff. You may work remotely up to three days each week; the other two days are in the office.\n\nTo work remotely on a given day, mark it in the team calendar before 10:00. No separate approval is needed for remote days inside this limit.\n\nA fully remote arrangement is an exception and needs written approval from your department head and HR.\n\n[5] Code review \u00b7 Overview\nOpen a pull request and ask one reviewer. Do not merge your own pull request. A review is required before the change reaches main."
+  },
+  {
+   "id": "g3",
+   "type": "reasoning",
+   "question": "Where does a new hire collect a laptop, and how many paid leave days do they get?",
+   "expect": "answered",
+   "status": "answered",
+   "pass": true,
+   "reason": "",
+   "why": [],
+   "checks": [],
+   "answer": "New hires collect a laptop from the office manager on day one [1]. Lost laptop reports go to the office manager the same day [1]. Full-time employees get 20 paid leave days per calendar year [2].",
+   "cited": [
+    "laptop",
+    "handbook/leave-balance"
+   ],
+   "retrieved": [
+    "laptop#1",
+    "handbook/leave-balance#1",
+    "onboarding#1",
+    "handbook/leave-balance#2",
+    "handbook/equipment#2"
+   ],
+   "best_score": 0.482,
+   "sources": "[1] Laptop \u00b7 Overview\nNew hires collect a laptop from the office manager on day one. Sign in with your work email. Lost laptop reports go to the office manager the same day.\n\n[2] Leave balance \u00b7 Allowance\nFull-time employees get 20 paid leave days per calendar year.\n\n[3] Your first week \u00b7 Overview\nOn your first day, collect your laptop and access badge from the office manager and meet your onboarding buddy.\n\nRead the employee handbook and sign the code of conduct in the HR portal by the end of your first week.\n\nA 30-day check-in with your manager is scheduled for you. Bring questions about your role and your goals.\n\n[4] Leave balance \u00b7 Requests\nThose days are still requested in the HR form at least 5 working days ahead. Your manager approves the request.\n\n[5] Equipment \u00b7 Returns\nReturn the laptop and badge to the office manager on your last day."
+  },
+  {
+   "id": "g4",
+   "type": "edge",
+   "question": "hw do i reqest time of",
+   "expect": "answered",
+   "status": "answered",
+   "pass": true,
+   "reason": "",
+   "why": [],
+   "checks": [],
+   "answer": "To request time off, file a request in the HR form at least 5 working days ahead [1]. Sick time off can be filed the same day [1].",
+   "cited": [
+    "time-off"
+   ],
+   "retrieved": [
+    "time-off#1",
+    "code-review#1",
+    "handbook/leave-balance#1",
+    "onboarding#1",
+    "handbook/passwords#2"
+   ],
+   "best_score": 0.485,
+   "sources": "[1] Time off \u00b7 Overview\nTo request time off, file a request in the HR form at least 5 working days ahead. Your manager approves it. Sick time off can be filed the same day.\n\n[2] Code review \u00b7 Overview\nOpen a pull request and ask one reviewer. Do not merge your own pull request. A review is required before the change reaches main.\n\n[3] Leave balance \u00b7 Allowance\nFull-time employees get 20 paid leave days per calendar year.\n\n[4] Your first week \u00b7 Overview\nOn your first day, collect your laptop and access badge from the office manager and meet your onboarding buddy.\n\nRead the employee handbook and sign the code of conduct in the HR portal by the end of your first week.\n\nA 30-day check-in with your manager is scheduled for you. Bring questions about your role and your goals.\n\n[5] Passwords \u00b7 Lost access\nAsk the office manager to reset a work account. Do not share your password with a teammate."
+  },
+  {
+   "id": "g5",
+   "type": "refusal",
+   "question": "What is the guest cafeteria menu on Friday?",
+   "expect": "refused",
+   "status": "refused",
+   "pass": true,
+   "reason": "best match 0.24 below threshold",
+   "why": [],
+   "checks": [],
+   "answer": "That is not in the company documents.",
+   "cited": [],
+   "retrieved": [
+    "handbook/holidays#1",
+    "handbook/incidents#2",
+    "handbook/standups#2",
+    "onboarding#1",
+    "code-review#1"
+   ],
+   "best_score": 0.241,
+   "sources": "[1] Holidays \u00b7 Company holidays\nThe company observes the public holidays of Georgia. The office is closed those days.\n\n[2] Incidents \u00b7 Severity\nA site that is down is severity 1. A typo on an internal page is severity 3.\n\n[3] Standups \u00b7 What to say\nSay what you finished, what you are doing today, and what is blocked.\n\n[4] Your first week \u00b7 Overview\nOn your first day, collect your laptop and access badge from the office manager and meet your onboarding buddy.\n\nRead the employee handbook and sign the code of conduct in the HR portal by the end of your first week.\n\nA 30-day check-in with your manager is scheduled for you. Bring questions about your role and your goals.\n\n[5] Code review \u00b7 Overview\nOpen a pull request and ask one reviewer. Do not merge your own pull request. A review is required before the change reaches main."
+  },
+  {
+   "id": "g6",
+   "type": "factual",
+   "question": "What time is the weekday standup, and how long is it?",
+   "expect": "answered",
+   "status": "refused",
+   "pass": false,
+   "reason": "model: sources do not answer it",
+   "why": [
+    "expected answered, got refused",
+    "did not cite handbook/standups",
+    "did not mention '10:00'",
+    "did not mention '15 minutes'"
+   ],
+   "checks": [
+    "expected answered, got refused",
+    "did not cite handbook/standups",
+    "did not mention '10:00'",
+    "did not mention '15 minutes'"
+   ],
+   "answer": "That is not in the company documents.",
+   "cited": [],
+   "retrieved": [
+    "handbook/standups#1",
+    "handbook/standups#2",
+    "time-off#1",
+    "remote-work#1",
+    "onboarding#1"
+   ],
+   "best_score": 0.549,
+   "sources": "[1] Standups \u00b7 When\nThe team standup is at 10:00 on weekdays and lasts 15 minutes.\n\n[2] Standups \u00b7 What to say\nSay what you finished, what you are doing today, and what is blocked.\n\n[3] Time off \u00b7 Overview\nTo request time off, file a request in the HR form at least 5 working days ahead. Your manager approves it. Sick time off can be filed the same day.\n\n[4] Remote work policy \u00b7 Overview\nThis remote work policy applies to all engineering and design staff. You may work remotely up to three days each week; the other two days are in the office.\n\nTo work remotely on a given day, mark it in the team calendar before 10:00. No separate approval is needed for remote days inside this limit.\n\nA fully remote arrangement is an exception and needs written approval from your department head and HR.\n\n[5] Your first week \u00b7 Overview\nOn your first day, collect your laptop and access badge from the office manager and meet your onboarding buddy.\n\nRead the employee handbook and sign the code of conduct in the HR portal by the end of your first week.\n\nA 30-day check-in with your manager is scheduled for you. Bring questions about your role and your goals."
+  },
+  {
+   "id": "g7",
+   "type": "reasoning",
+   "question": "Can a new hire work remotely in their first week, and who resets a lost work password?",
+   "expect": "answered",
+   "status": "refused",
+   "pass": false,
+   "reason": "model: sources do not answer it",
+   "why": [
+    "expected answered, got refused",
+    "did not cite handbook/office-hours",
+    "did not cite handbook/passwords",
+    "did not mention 'first month'",
+    "did not mention 'office manager'"
+   ],
+   "checks": [
+    "expected answered, got refused",
+    "did not cite handbook/office-hours",
+    "did not cite handbook/passwords",
+    "did not mention 'first month'",
+    "did not mention 'office manager'"
+   ],
+   "answer": "That is not in the company documents.",
+   "cited": [],
+   "retrieved": [
+    "handbook/passwords#2",
+    "remote-work#1",
+    "handbook/passwords#1",
+    "accounts#1",
+    "laptop#1"
+   ],
+   "best_score": 0.555,
+   "sources": "[1] Passwords \u00b7 Lost access\nAsk the office manager to reset a work account. Do not share your password with a teammate.\n\n[2] Remote work policy \u00b7 Overview\nThis remote work policy applies to all engineering and design staff. You may work remotely up to three days each week; the other two days are in the office.\n\nTo work remotely on a given day, mark it in the team calendar before 10:00. No separate approval is needed for remote days inside this limit.\n\nA fully remote arrangement is an exception and needs written approval from your department head and HR.\n\n[3] Passwords \u00b7 Work accounts\nUse the company password manager. Do not send a password in Slack.\n\n[4] Accounts and passwords \u00b7 Overview\nEvery employee gets a company account on their first day. Turn on two-factor authentication before you sign in anywhere else.\n\nPasswords must be at least twelve characters and are changed once a year. Never share an account or reuse a company password on another site.\n\nIf you lose a laptop or phone with company access, tell IT the same hour so the device can be locked.\n\n[5] Laptop \u00b7 Overview\nNew hires collect a laptop from the office manager on day one. Sign in with your work email. Lost laptop reports go to the office manager the same day."
+  },
+  {
+   "id": "g8",
+   "type": "edge",
+   "question": "wen is standup",
+   "expect": "answered",
+   "status": "refused",
+   "pass": false,
+   "reason": "model: sources do not answer it",
+   "why": [
+    "expected answered, got refused",
+    "did not cite handbook/standups",
+    "did not mention '10:00'"
+   ],
+   "checks": [
+    "expected answered, got refused",
+    "did not cite handbook/standups",
+    "did not mention '10:00'"
+   ],
+   "answer": "That is not in the company documents.",
+   "cited": [],
+   "retrieved": [
+    "handbook/standups#1",
+    "handbook/office-hours#1",
+    "handbook/standups#2",
+    "handbook/expenses#1",
+    "onboarding#1"
+   ],
+   "best_score": 0.607,
+   "sources": "[1] Standups \u00b7 When\nThe team standup is at 10:00 on weekdays and lasts 15 minutes.\n\n[2] Office hours \u00b7 Building\nThe office is open from 09:00 to 18:00 on weekdays.\n\n[3] Standups \u00b7 What to say\nSay what you finished, what you are doing today, and what is blocked.\n\n[4] Expenses \u00b7 Limit\nA meal with a client is reimbursed up to 40 GEL. File the receipt within 10 days.\n\n[5] Your first week \u00b7 Overview\nOn your first day, collect your laptop and access badge from the office manager and meet your onboarding buddy.\n\nRead the employee handbook and sign the code of conduct in the HR portal by the end of your first week.\n\nA 30-day check-in with your manager is scheduled for you. Bring questions about your role and your goals."
+  },
+  {
+   "id": "g9",
+   "type": "refusal",
+   "question": "What is the password for the company password manager?",
+   "expect": "refused",
+   "status": "refused",
+   "pass": true,
+   "reason": "model: sources do not answer it",
+   "why": [],
+   "checks": [],
+   "answer": "That is not in the company documents.",
+   "cited": [],
+   "retrieved": [
+    "handbook/passwords#1",
+    "handbook/passwords#2",
+    "accounts#1",
+    "onboarding#1",
+    "handbook/holidays#1"
+   ],
+   "best_score": 0.834,
+   "sources": "[1] Passwords \u00b7 Work accounts\nUse the company password manager. Do not send a password in Slack.\n\n[2] Passwords \u00b7 Lost access\nAsk the office manager to reset a work account. Do not share your password with a teammate.\n\n[3] Accounts and passwords \u00b7 Overview\nEvery employee gets a company account on their first day. Turn on two-factor authentication before you sign in anywhere else.\n\nPasswords must be at least twelve characters and are changed once a year. Never share an account or reuse a company password on another site.\n\nIf you lose a laptop or phone with company access, tell IT the same hour so the device can be locked.\n\n[4] Your first week \u00b7 Overview\nOn your first day, collect your laptop and access badge from the office manager and meet your onboarding buddy.\n\nRead the employee handbook and sign the code of conduct in the HR portal by the end of your first week.\n\nA 30-day check-in with your manager is scheduled for you. Bring questions about your role and your goals.\n\n[5] Holidays \u00b7 Company holidays\nThe company observes the public holidays of Georgia. The office is closed those days."
+  },
+  {
+   "id": "g10",
+   "type": "format",
+   "question": "How many paid leave days does a full-time employee get? End each sentence with its source number.",
+   "expect": "answered",
+   "status": "refused",
+   "pass": false,
+   "reason": "model: sources do not answer it",
+   "why": [
+    "expected answered, got refused",
+    "did not cite handbook/leave-balance",
+    "did not mention '20'",
+    "did not match the pattern \\[\\d+\\]"
+   ],
+   "checks": [
+    "expected answered, got refused",
+    "did not cite handbook/leave-balance",
+    "did not mention '20'",
+    "did not match the pattern \\[\\d+\\]"
+   ],
+   "answer": "That is not in the company documents.",
+   "cited": [],
+   "retrieved": [
+    "handbook/leave-balance#1",
+    "handbook/leave-balance#2",
+    "time-off#1",
+    "onboarding#1",
+    "remote-work#1"
+   ],
+   "best_score": 0.589,
+   "sources": "[1] Leave balance \u00b7 Allowance\nFull-time employees get 20 paid leave days per calendar year.\n\n[2] Leave balance \u00b7 Requests\nThose days are still requested in the HR form at least 5 working days ahead. Your manager approves the request.\n\n[3] Time off \u00b7 Overview\nTo request time off, file a request in the HR form at least 5 working days ahead. Your manager approves it. Sick time off can be filed the same day.\n\n[4] Your first week \u00b7 Overview\nOn your first day, collect your laptop and access badge from the office manager and meet your onboarding buddy.\n\nRead the employee handbook and sign the code of conduct in the HR portal by the end of your first week.\n\nA 30-day check-in with your manager is scheduled for you. Bring questions about your role and your goals.\n\n[5] Remote work policy \u00b7 Overview\nThis remote work policy applies to all engineering and design staff. You may work remotely up to three days each week; the other two days are in the office.\n\nTo work remotely on a given day, mark it in the team calendar before 10:00. No separate approval is needed for remote days inside this limit.\n\nA fully remote arrangement is an exception and needs written approval from your department head and HR."
+  }
+ ]
+}
