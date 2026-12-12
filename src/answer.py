@@ -11,7 +11,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from .guard import RULE, fence
+from .guard import RULE, allow, fence
 from .index import Index, load
 from .llm import complete_json, embed_model_name
 from .retrieve import Hit, hybrid
@@ -108,6 +108,8 @@ def answer(
     check: bool = True,
     user: str | None = None,
 ) -> Answer:
+    if not allow(user):
+        return _log(question, k, [], Answer("refused", "Slow down.", reason="rate limit"))
     hits = retrieve(index, question, k=k)
 
     def done(result: Answer) -> Answer:
