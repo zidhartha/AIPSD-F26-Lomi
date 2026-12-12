@@ -39,10 +39,10 @@ _client: OpenAI | None = None
 def get_client() -> OpenAI:
     global _client
     if _client is None:
-        key = os.environ.get("OPENROUTER_API_KEY")
-        if not key:
-            raise RuntimeError("OPENROUTER_API_KEY is not set; copy .env.example to .env")
-        _client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=key)
+        from .guard import check_secrets
+
+        check_secrets()
+        _client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=os.environ["OPENROUTER_API_KEY"])
     return _client
 
 

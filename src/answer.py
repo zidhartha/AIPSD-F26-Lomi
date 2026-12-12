@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
+from .guard import RULE, fence
 from .index import Index, load
 from .llm import complete_json, embed_model_name
 from .retrieve import Hit, hybrid
@@ -38,6 +39,7 @@ PROMPT = """Answer the QUESTION using only the SOURCES.
 End every sentence with the number of the source it came from, like [2].
 If the sources do not answer the question, set grounded to false
 and say what is missing. Never use outside knowledge.
+{rule}
 
 SOURCES:
 {sources}
@@ -97,7 +99,15 @@ def cite(hits: list[Hit], citations: list[int]) -> list[dict]:
     ]
 
 
-def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=complete_json, check: bool = True) -> Answer:
+def answer(
+    index: Index,
+    question: str,
+    k: int = 5,
+    retrieve=hybrid,
+    llm=complete_json,
+    check: bool = True,
+    user: str | None = None,
+) -> Answer:
     hits = retrieve(index, question, k=k)
 
     def done(result: Answer) -> Answer:
@@ -106,7 +116,10 @@ def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=complet
     best = max((hit.score for hit in hits), default=0.0)
     if best < min_score():
         return done(refuse(f"best match {best:.2f} below threshold"))
-    raw = llm(PROMPT.format(sources=format_sources(hits), question=question), schema=Reply.model_json_schema())
+    raw = llm(
+        PROMPT.format(rule=RULE, sources=fence(format_sources(hits)), question=question),
+        schema=Reply.model_json_schema(),
+    )
     reply = Reply.model_validate(raw)
     if not reply.grounded:
         return done(refuse("model: sources do not answer it"))
