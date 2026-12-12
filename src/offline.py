@@ -171,7 +171,10 @@ def _finish(prompt: str, answer: str, citations: list[int], grounded: bool):
 
 
 def complete_json(prompt: str) -> tuple[dict, SimpleNamespace]:
+    from .guard import FENCE
+
     head, question = prompt.split("QUESTION:", 1)
+    head = head.replace(FENCE, "")
     if _asks_to_disclose_a_secret(question):
         return _finish(prompt, "The sources do not say.", [], False)
     question_words = words(question)
