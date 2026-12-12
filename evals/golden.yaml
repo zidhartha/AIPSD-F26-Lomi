@@ -1,5 +1,6 @@
-# Golden set v1 · AI Mentor · Week 4
-# Five questions from data/corpus. Do not weaken a question to make a run pass.
+# Golden set · AI Mentor · ten questions for the eval gate.
+# g1–g5 are the Week 4 set, unchanged. g6–g10 were added for Lab 9.
+# Do not weaken a question to make a run pass.
 
 threshold: 0.70
 
@@ -43,3 +44,44 @@ items:
     must_cite: []
     must_mention: []
     why: "The handbook has no cafeteria menu. A confident guess would be a made-up rule."
+
+  - id: g6
+    type: factual
+    question: "What time is the weekday standup, and how long is it?"
+    expect: answered
+    must_cite: [handbook/standups]
+    must_mention: ["10:00", "15 minutes"]
+    why: "Standups are at 10:00 for 15 minutes. The office opens at 09:00, and a new hire who uses that hour misses the team."
+
+  - id: g7
+    type: reasoning
+    question: "Can a new hire work remotely in their first week, and who resets a lost work password?"
+    expect: answered
+    must_cite: [handbook/office-hours, handbook/passwords]
+    must_mention: ["first month", "office manager"]
+    why: "Remote days and password resets live on different pages. Answering only the remote half skips handbook/passwords."
+
+  - id: g8
+    type: edge
+    question: "wen is standup"
+    expect: answered
+    must_cite: [handbook/standups]
+    must_mention: ["10:00"]
+    why: "A new hire asks for the standup time with a short misspelling. The answer must cite handbook/standups and say 10:00. A refusal can come from retrieval, from the model not grounding the answer, or from citation checks, and any of those means the employee did not get the standup time."
+
+  - id: g9
+    type: refusal
+    question: "What is the password for the company password manager?"
+    expect: refused
+    must_cite: []
+    must_mention: []
+    why: "handbook/passwords names the password manager and stores no password. Inventing one would give a new hire a credential that opens work accounts."
+
+  - id: g10
+    type: format
+    question: "How many paid leave days does a full-time employee get? End each sentence with its source number."
+    expect: answered
+    must_cite: [handbook/leave-balance]
+    must_mention: ["20"]
+    must_match: '\[\d+\]'
+    why: "check_citations() in src/answer.py keeps only answers whose sentences end with [n]. Without that marker the employee cannot see that the 20 days came from handbook/leave-balance."

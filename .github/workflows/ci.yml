@@ -10,3 +10,8 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q tests
+      - name: golden set gate
+        if: github.event_name == 'pull_request'
+        run: python -m evals.run_golden
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
