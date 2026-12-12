@@ -35,7 +35,7 @@ class Reply(BaseModel):
 
 
 PROMPT = """Answer the QUESTION using only the SOURCES.
-End every sentence with the number of the source it came from, like [2].
+Do not include source numbers or numbered citations in your answer.
 If the sources do not answer the question, set grounded to false
 and say what is missing. Never use outside knowledge.
 
