@@ -1,13 +1,14 @@
 """Judge unit tests. The model call is fake. No key and no network.
 
-The official template's passes() and score() tests belong with the runner
-upgrade. They are not here yet.
+The five tests at the bottom are the Lab 9 template, adapted to handbook answers.
+They use a fake judge. They do not replace the tests above.
 """
 import json
 
 import pytest
 
 from evals.judge import JUDGE_MODEL, RUBRIC, SCORE_SCHEMA, judge
+from evals.run_golden import passes, score
 from src import llm
 
 
@@ -171,6 +172,66 @@ def test_the_log_keeps_the_model_name_the_response_reports(monkeypatch, tmp_path
     llm.complete_json("grade this", model=JUDGE_MODEL)
     logged = json.loads((tmp_path / "usage.jsonl").read_text(encoding="utf-8"))
     assert logged["model"] == "provider-reported-id"
+
+
+ITEM = {
+    "question": "How do I request time off?",
+    "expect": "answered",
+    "must_cite": ["time-off"],
+    "must_mention": ["HR form"],
+}
+GOOD = {
+    "status": "answered",
+    "text": "File a request in the HR form [1].",
+    "cited": ["time-off"],
+    "sources": "[1] Time off · How\nFile a request in the HR form.",
+}
+REFUSED = {
+    "status": "refused",
+    "text": "That is not in the company documents.",
+    "cited": [],
+    "sources": "",
+}
+
+
+def a_judge(points, reason="because"):
+    """A fake judge that always gives the same score, and remembers what it was asked."""
+    calls = []
+
+    def judge(question, sources, answer):
+        calls.append(answer)
+        return points, reason
+
+    judge.calls = calls
+    return judge
+
+
+def test_a_good_answer_passes_both_checks():
+    assert passes(ITEM, GOOD, judge=a_judge(0.9)) == (True, [])
+
+
+def test_a_low_judge_score_fails_with_the_reason_in_words():
+    ok, why = passes(ITEM, GOOD, judge=a_judge(0.4, "a claim is not in the sources"))
+    assert not ok and why == ["judge 0.40: a claim is not in the sources"]
+
+
+def test_the_judge_is_not_paid_when_a_code_check_already_failed():
+    judge = a_judge(1.0)
+    wrong = dict(GOOD, cited=[])
+    ok, why = passes(ITEM, wrong, judge=judge)
+    assert not ok and judge.calls == []
+
+
+def test_a_refusal_is_checked_by_code_only():
+    judge = a_judge(0.0)
+    assert passes({"question": "?", "expect": "refused"}, REFUSED, judge=judge) == (True, [])
+    assert judge.calls == []
+
+
+def test_must_match_fails_an_answer_in_the_wrong_shape():
+    item = {"expect": "answered", "must_match": r"\d"}
+    assert score(item, dict(GOOD, text="Room 112."))[0]
+    assert not score(item, dict(GOOD, text="The seminar room."))[0]
 
 
 def test_complete_json_sends_and_logs_an_explicit_judge_model(monkeypatch, tmp_path):
