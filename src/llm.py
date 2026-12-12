@@ -28,6 +28,8 @@ OFFLINE = os.environ.get("MENTOR_OFFLINE") == "1"
 PRICES = {
     "google/gemini-3.8-flash": (0.75, 3.75),
     "openai/text-embedding-3-small": (0.02, 0.0),
+    # OpenRouter public catalog, 12 December 2026: $0.10 / $0.50 per million tokens.
+    "anthropic/claude-haiku-5.5": (0.10, 0.50),
     offline.MODEL: (0.0, 0.0),
 }
 
@@ -61,11 +63,14 @@ def cost_usd(model: str, tokens_in: int, tokens_out: int) -> float:
     return round((tokens_in * price_in + tokens_out * price_out) / 1_000_000, 6)
 
 
-def log_usage(resp, latency_ms: int = 0, kind: str = "chat") -> dict:
+def log_usage(resp, latency_ms: int = 0, kind: str = "chat", fallback: str | None = None) -> dict:
     usage = getattr(resp, "usage", None)
     tokens_in = getattr(usage, "prompt_tokens", 0) or 0
     tokens_out = getattr(usage, "completion_tokens", 0) or 0
-    model = getattr(resp, "model", None) or (EMBED_MODEL if kind == "embed" else CHAT_MODEL)
+    reported = getattr(resp, "model", None) or fallback
+    if not reported:
+        reported = EMBED_MODEL if kind == "embed" else CHAT_MODEL
+    model = reported
     line = {
         "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "kind": kind,
@@ -81,18 +86,25 @@ def log_usage(resp, latency_ms: int = 0, kind: str = "chat") -> dict:
     return line
 
 
-def complete_json(prompt: str, image: bytes | None = None, schema: dict | None = None) -> dict:
+def complete_json(
+    prompt: str,
+    image: bytes | None = None,
+    schema: dict | None = None,
+    model: str | None = None,
+) -> dict:
+    """Call the chat model. Omit `model` and the request uses CHAT_MODEL, as every existing caller does."""
+    chosen = model or CHAT_MODEL
     if OFFLINE:
         started = time.perf_counter()
         out, resp = offline.complete_json(prompt)
-        log_usage(resp, latency_ms=int((time.perf_counter() - started) * 1000))
+        log_usage(resp, latency_ms=int((time.perf_counter() - started) * 1000), fallback=chosen)
         return out
     content: list[dict] = [{"type": "text", "text": prompt}]
     if image is not None:
         content.append({"type": "image_url", "image_url": {"url": data_url(image)}})
     started = time.perf_counter()
     resp = client.chat.completions.create(
-        model=CHAT_MODEL,
+        model=chosen,
         messages=[{"role": "user", "content": content}],
         response_format={
             "type": "json_schema",
@@ -101,7 +113,7 @@ def complete_json(prompt: str, image: bytes | None = None, schema: dict | None =
         temperature=0,
         max_tokens=1024,
     )
-    log_usage(resp, latency_ms=int((time.perf_counter() - started) * 1000))
+    log_usage(resp, latency_ms=int((time.perf_counter() - started) * 1000), fallback=chosen)
     return json.loads(resp.choices[0].message.content)
 
 
