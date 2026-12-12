@@ -99,7 +99,7 @@ def _log(call: dict, student: str | None, t0: float, result: dict | None = None,
     line = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tool": call["name"],
             "arguments": call["arguments"], "ok": error is None, "error": error,
             "student": student_key(student) if student else None, "latency_ms": ms_since(t0)}
-    TOOL_LOG.parent.mkdir(parents=True, exist_ok=True)
-    with TOOL_LOG.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(line) + "\n")
+    from .forget import append_log
+
+    append_log(TOOL_LOG, line)
     return {**line, "result": result}

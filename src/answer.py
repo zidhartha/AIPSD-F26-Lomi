@@ -142,9 +142,9 @@ def _log(question: str, k: int, hits: list[Hit], result: Answer) -> Answer:
         "retrieved": [hit.chunk.id for hit in hits],
         "cited": [source["chunk_id"] for source in result.sources],
     }
-    ANSWER_LOG.parent.mkdir(parents=True, exist_ok=True)
-    with ANSWER_LOG.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(line) + "\n")
+    from .forget import append_log
+
+    append_log(ANSWER_LOG, line)
     return result
 
 

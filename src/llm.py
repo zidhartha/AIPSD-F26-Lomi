@@ -80,9 +80,9 @@ def log_usage(resp, latency_ms: int = 0, kind: str = "chat", fallback: str | Non
         "cost_usd": cost_usd(model, tokens_in, tokens_out),
         "latency_ms": latency_ms,
     }
-    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with LOG_PATH.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(line) + "\n")
+    from .forget import append_log
+
+    append_log(LOG_PATH, line)
     return line
 
 
