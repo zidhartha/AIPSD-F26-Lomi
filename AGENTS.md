@@ -21,6 +21,8 @@ test:     python -m pytest -q tests
 
 ## Always
 - Run the test command before saying you are done, and paste the result
+- A change to a prompt, a model name or the pipeline goes through a pull request, and the golden set gate must be green
+- Every endpoint that reaches a model calls `allow()` first, text we did not write goes through `fence()`, and no key is ever in a file
 
 ## Ask first
 - Adding a dependency
