@@ -53,3 +53,23 @@
 - **Plan check:** Wrapping retrieval, `decide()`, or `check_citations()` was rejected before any file was written. `images.downscale()` calls no model, so the golden file can run in CI with no key. A file path was rejected too: the model would choose the path.
 - **Decision:** `scale_notice` lives in its own files. The only edit in `src/tools.py` is one import and one `TOOLS` entry. Width, height, and the 1024-pixel cap stay inside the contract. The model cannot set the cap.
 - **Cost:** no model call, so $0.
+
+### Entry 7 · Golden-set gate (Lab 9, zidhartha)
+- **Task:** Ten golden questions, the judge, the CI gate, and `docs/gate-proof.md`.
+- **Delegated to:** Cursor agent, with the Lab 9 gate template, `AGENTS.md`, and the existing golden runner.
+- **Plan check:** Using the push run as the red proof was rejected. That run skips the golden step. Saying the merge button went grey was also rejected: GitHub still showed `Merge pull request`, with mergeable state `unstable`.
+- **Came back wrong:** The push check on the broken prompt stayed green. The pull-request check is the one that failed.
+- **Caught by:** [run 48977746498](https://github.com/zidhartha/AIPSD-F26-Lomi/actions/runs/48977746498) on closed, unmerged pull request [#29](https://github.com/zidhartha/AIPSD-F26-Lomi/pull/29): `2/10 passed · pass rate 0.20 · threshold 0.70`.
+- **Decision:** The green proof is pull request [#28](https://github.com/zidhartha/AIPSD-F26-Lomi/pull/28), [run 48976948235](https://github.com/zidhartha/AIPSD-F26-Lomi/actions/runs/48976948235), `10/10 passed · pass rate 1.00 · threshold 0.70`. Tag `lab9-eval-gate` points at `5fe4672`.
+- **AGENTS.md change:** the Lab 9 line under Always. It was added with this audit, not when the gate merged.
+- **Cost:** one live golden run on 12 December 2026, saved as `evals/results/2026-12-12-164027-live-k5.json`, 10/10. The dollar total was not copied into this log. Writing this entry made no model call.
+
+### Entry 8 · Rate-limit finding (Lab 10, zidhartha)
+- **Task:** The guard, `docs/red-team.md`, a test that fails while `allow()` is unwired, then the fix.
+- **Delegated to:** Cursor agent, with the Lab 10 guard and finding starters and `AGENTS.md`.
+- **Plan check:** Calling `allow()` from `answer()` before the red run was rejected. The test had to fail on CI first. A draft that sent one extra call was replaced, before that commit, with the starter's five extra calls.
+- **Came back wrong:** On the session commit, thirty calls to `answer()` all reached the stand-in model. The session was offline and mocked. Attacker, defender, and scribe were all zidhartha. No live model was called.
+- **Caught by:** [run 49032592955](https://github.com/zidhartha/AIPSD-F26-Lomi/actions/runs/49032592955) on commit `b81c6ad`: `tests/test_finding.py::test_five_requests_past_the_limit_do_not_call_the_model` failed with `AssertionError: assert 25 == 20`.
+- **Decision:** Commit `675bc63` calls `allow(user)` before retrieval. Pull request [#31](https://github.com/zidhartha/AIPSD-F26-Lomi/pull/31), [run 49034097997](https://github.com/zidhartha/AIPSD-F26-Lomi/actions/runs/49034097997), passed, including the golden gate at 10/10.
+- **AGENTS.md change:** the Lab 10 line under Always. It was added with this audit, not when the fix merged.
+- **Cost:** the green pull-request run paid for one golden evaluation, 10/10. The dollar total was not copied into this log. Writing this entry made no model call.
